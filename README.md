@@ -1,5 +1,7 @@
 # 3d-resume
 
+**[View the live site](https://leonardohoriba.github.io/)**
+
 `3d-resume` is Leonardo Horiba's interactive portfolio, built with three.js, Preact, and Vite.
 Explore a low-poly 3D room and open the computer to browse his work experience, projects, skills,
 and contact details in a virtual desktop.
