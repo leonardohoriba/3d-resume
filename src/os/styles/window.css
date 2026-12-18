@@ -1,0 +1,305 @@
+/*
+ * Windows: a glass title bar over a nearly opaque content area. Only the title bar blurs what is
+ * behind it, which keeps text crisp and the GPU work small.
+ */
+
+.lh-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  /* No overflow clipping here, so the resize handles can reach past the frame: the title bar and
+     the body round their own corners. */
+  background: var(--os-surface);
+  border-radius: var(--os-radius-window);
+  box-shadow: var(--os-shadow-window-idle);
+  pointer-events: auto;
+}
+
+.lh-window[hidden] {
+  display: none;
+}
+
+.lh-window:focus {
+  outline: none;
+}
+
+.lh-window.is-focused {
+  box-shadow: var(--os-shadow-window);
+}
+
+.lh-window__bar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--os-titlebar-h);
+  padding: 0 12px;
+  border-radius: var(--os-radius-window) var(--os-radius-window) 0 0;
+  background: var(--os-glass-title-idle);
+  -webkit-backdrop-filter: var(--os-backdrop);
+  backdrop-filter: var(--os-backdrop);
+  border-bottom: 1px solid var(--os-line);
+  box-shadow: inset 0 1px 0 var(--os-rim-side);
+  cursor: default;
+  user-select: none;
+  touch-action: none;
+}
+
+.lh-window.is-focused .lh-window__bar {
+  background: var(--os-glass-title);
+  box-shadow: inset 0 1px 0 var(--os-rim-top);
+}
+
+.lh-window__title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 200px);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--os-ink-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.lh-window__title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lh-window.is-focused .lh-window__title {
+  color: var(--os-ink);
+}
+
+.lh-window__icon {
+  --tile-size: 18px;
+  filter: none;
+}
+
+/* Close, minimize and maximize: three plain colored circles; glyphs show on hover or focus. */
+.lh-window__controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.lh-ctl {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lh-ctl::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  background: var(--os-ctl-idle);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
+
+.lh-ctl svg {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 8px;
+  height: 8px;
+  color: var(--os-ctl-glyph);
+  stroke-width: 3.5;
+  opacity: 0;
+}
+
+.lh-ctl:focus-visible {
+  outline-offset: -2px;
+}
+
+.lh-window.is-focused .lh-ctl--close::before,
+.lh-window__controls:hover .lh-ctl--close::before {
+  background: var(--os-ctl-close);
+}
+
+.lh-window.is-focused .lh-ctl--min::before,
+.lh-window__controls:hover .lh-ctl--min::before {
+  background: var(--os-ctl-min);
+}
+
+.lh-window.is-focused .lh-ctl--max::before,
+.lh-window__controls:hover .lh-ctl--max::before {
+  background: var(--os-ctl-max);
+}
+
+.lh-window__controls:hover .lh-ctl svg,
+.lh-window__controls:focus-within .lh-ctl svg {
+  opacity: 1;
+}
+
+.lh-window__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0 0 var(--os-radius-window) var(--os-radius-window);
+  scrollbar-color: var(--os-line) transparent;
+  scrollbar-width: thin;
+}
+
+/* A body that is a tab stop (nothing focusable inside; see useKeyboardScroll): the ring sits
+   inside, clear of the window's rounded clip. */
+.lh-window__body:focus-visible {
+  outline-offset: -3px;
+}
+
+/* While dragging, the content ignores the pointer so nothing inside reacts to it. */
+.lh-window[data-gesture] .lh-window__body {
+  pointer-events: none;
+}
+
+/*
+ * Resize handles: thin strips along the edges and squares at the corners, reaching a few pixels
+ * past the frame so the corners stay easy to grab despite the rounding.
+ */
+.lh-resize {
+  position: absolute;
+  z-index: 3;
+  touch-action: none;
+}
+
+.lh-resize--n,
+.lh-resize--s {
+  right: 16px;
+  left: 16px;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.lh-resize--e,
+.lh-resize--w {
+  top: 16px;
+  bottom: 16px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.lh-resize--n {
+  top: -4px;
+}
+
+.lh-resize--s {
+  bottom: -4px;
+}
+
+.lh-resize--e {
+  right: -4px;
+}
+
+.lh-resize--w {
+  left: -4px;
+}
+
+.lh-resize--ne,
+.lh-resize--nw,
+.lh-resize--se,
+.lh-resize--sw {
+  width: 20px;
+  height: 20px;
+}
+
+.lh-resize--ne {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
+}
+
+.lh-resize--nw {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
+}
+
+.lh-resize--se {
+  right: -5px;
+  bottom: -5px;
+  cursor: nwse-resize;
+}
+
+.lh-resize--sw {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
+}
+
+/*
+ * Compact layout: the front window fills the space between the menu bar and the dock bar, inside
+ * the safe area. While the on-screen keyboard is up (`--os-keyboard`, from src/os/viewport.ts), it
+ * ends above the keyboard, so a focused field such as the Terminal's prompt stays in view.
+ */
+.lh-window.is-compact {
+  --os-radius-window: 16px;
+  inset: calc(var(--os-menubar-h) + env(safe-area-inset-top) + 6px)
+    max(6px, env(safe-area-inset-right))
+    max(calc(72px + env(safe-area-inset-bottom)), calc(var(--os-keyboard, 0px) + 6px))
+    max(6px, env(safe-area-inset-left));
+}
+
+.lh-window.is-compact .lh-window__bar {
+  padding: 0 6px;
+}
+
+/* 44px touch targets around the same small circles. */
+.lh-window.is-compact .lh-ctl {
+  width: 44px;
+  height: 44px;
+}
+
+.lh-window.is-compact .lh-ctl::before {
+  width: 14px;
+  height: 14px;
+}
+
+/* Touch has no hover: the glyphs always show on a phone. */
+.lh-window.is-compact .lh-ctl svg {
+  width: 9px;
+  height: 9px;
+  opacity: 1;
+}
+
+.lh-window.is-compact .lh-ctl--close::before {
+  background: var(--os-ctl-close);
+}
+
+.lh-window.is-compact .lh-ctl--min::before {
+  background: var(--os-ctl-min);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lh-window {
+    animation: lh-window-in 200ms var(--os-ease-out);
+  }
+
+  @keyframes lh-window-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  .lh-ctl svg {
+    transition: opacity 100ms ease;
+  }
+}

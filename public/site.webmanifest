@@ -1,0 +1,24 @@
+{
+  "name": "Leonardo Horiba · Software Engineer",
+  "short_name": "Leonardo Horiba",
+  "description": "Leonardo Horiba is a software engineer building Java backend systems and LLM agents for fintech. Explore his 3D room and open the computer to see his work.",
+  "lang": "en",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#4b372c",
+  "theme_color": "#5b4336",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

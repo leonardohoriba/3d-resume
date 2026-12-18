@@ -1,0 +1,258 @@
+/*
+ * Resume: a sticky toolbar (Open PDF, Printable page) over a sheet of paper. The sheet follows the
+ * static /resume/ page: same sections, same order, same typographic hierarchy.
+ */
+
+.resume-app {
+  --resume-paper: #ffffff;
+}
+
+.lh-os[data-theme="dark"] .resume-app {
+  --resume-paper: var(--os-surface-2);
+}
+
+.resume-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin: calc(-1 * var(--app-pad-top)) calc(-1 * var(--app-pad-x)) 20px;
+  padding: 12px var(--app-pad-x);
+  background: color-mix(in srgb, var(--os-surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--os-line);
+}
+
+.lh-os[data-quality="low"] .resume-toolbar {
+  background: var(--os-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* List items reset the base `.app li + li` spacing; each list sets its own gap. */
+.app .resume-sheet__contact li,
+.app .resume-edu li,
+.app .resume-languages li {
+  margin: 0;
+}
+
+.resume-sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 44px 40px;
+  background: var(--resume-paper);
+  border: 1px solid var(--os-line);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgb(40 20 10 / 0.06),
+    0 14px 34px -18px rgb(60 30 15 / 0.3);
+}
+
+.resume-sheet__header {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--os-ink);
+}
+
+.app .resume-sheet__name {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.app .resume-sheet__headline {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--os-ink-muted);
+}
+
+.app .resume-sheet__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+/* The dot ends the item before it, so a wrapped line never starts with one. */
+.app .resume-sheet__contact li:not(:last-child)::after {
+  content: "·";
+  margin: 0 9px;
+  color: var(--os-ink-muted);
+}
+
+.resume-section {
+  margin-top: 24px;
+}
+
+.app .resume-section__title {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--os-accent-ink);
+  border-bottom: 1px solid var(--os-line);
+}
+
+.app .resume-section p {
+  margin: 0;
+}
+
+.app .resume-section > p {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.resume-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 14px;
+}
+
+.app .resume-row__aside {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--os-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-job + .resume-job {
+  margin-top: 20px;
+}
+
+.app .resume-job__company {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.resume-job__note {
+  font-weight: 500;
+  color: var(--os-ink-muted);
+}
+
+.resume-role {
+  margin-top: 8px;
+}
+
+.resume-role + .resume-role {
+  margin-top: 14px;
+}
+
+.app .resume-role__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--os-ink);
+}
+
+.app .resume-role__highlights {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.app .resume-role__highlights li + li {
+  margin-top: 4px;
+}
+
+.app .resume-role__stack {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--os-ink-muted);
+}
+
+.resume-role__stack-label {
+  font-weight: 650;
+  color: var(--os-ink);
+}
+
+.resume-skills {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.resume-skills__group {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 2px 16px;
+}
+
+.resume-skills dt {
+  font-weight: 650;
+}
+
+.resume-skills dd {
+  margin: 0;
+}
+
+.app .resume-edu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app .resume-edu__institution {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.app .resume-edu__credential {
+  font-size: 13.5px;
+}
+
+.resume-edu__note {
+  color: var(--os-ink-muted);
+}
+
+.app .resume-languages {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  list-style: none;
+}
+
+.app .resume-languages li:not(:last-child)::after {
+  content: "·";
+  margin: 0 9px;
+  color: var(--os-ink-muted);
+}
+
+.resume-languages__name {
+  font-weight: 650;
+}
+
+@container lh-window (max-width: 540px) {
+  .resume-toolbar {
+    justify-content: flex-start;
+  }
+
+  .resume-sheet {
+    padding: 22px 18px 26px;
+    border-radius: 10px;
+  }
+
+  .app .resume-sheet__name {
+    font-size: 24px;
+  }
+
+  .resume-skills__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

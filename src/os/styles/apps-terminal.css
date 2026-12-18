@@ -1,0 +1,253 @@
+/*
+ * The Terminal app: a dark, monospace surface in both themes, under the window's glass title bar.
+ * Colors come from the room's palette (terracotta, mustard, sage, cornflower) lightened for the
+ * dark background; every text color keeps a contrast of 4.5:1 or more against it.
+ *
+ * The monospace stack names no vendor-specific font; the generic `monospace` ends it.
+ */
+
+.lh-term {
+  --term-font: Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --term-bg: #1d1a22;
+  --term-ink: #ece6ef;
+  --term-muted: #a79fae;
+  --term-strong: #ffffff;
+  --term-accent: #f4a688;
+  --term-heading: #f3cf7b;
+  --term-key: #a9d69c;
+  --term-link: #a8c6f5;
+  --term-error: #ff9f92;
+  --term-caret: #f3ede6;
+  --term-selection: rgb(168 198 245 / 0.32);
+  --term-focus: #a8c6f5;
+
+  container: lh-term / inline-size;
+  height: 100%;
+  padding: 14px 18px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--term-font);
+  font-size: 13px;
+  font-variant-ligatures: none;
+  line-height: 1.6;
+  color: var(--term-ink);
+  background: var(--term-bg);
+  cursor: text;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+  scrollbar-width: thin;
+  -webkit-font-smoothing: auto;
+}
+
+.lh-term:focus {
+  outline: none;
+}
+
+.lh-os[data-theme="dark"] .lh-term {
+  --term-bg: #18151d;
+}
+
+.lh-term ::selection {
+  background: var(--term-selection);
+}
+
+.lh-os .lh-term :focus-visible {
+  outline-color: var(--term-focus);
+}
+
+.lh-term__entry + .lh-term__entry {
+  margin-top: 2px;
+}
+
+.lh-term__entry.has-output {
+  margin-bottom: 10px;
+}
+
+.lh-term__line,
+.lh-term__row {
+  min-height: 1lh;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Two columns: the key column is as wide as the longest key of its block. */
+.lh-term__row {
+  display: grid;
+  grid-template-columns: var(--key-w) minmax(0, 1fr);
+}
+
+/* Too few columns for a long key column: the value goes under its key. */
+@container lh-term (max-width: 60ch) {
+  .lh-term__row--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lh-term__row--wide > .lh-term__cell + .lh-term__cell {
+    padding-left: 2ch;
+  }
+}
+
+/* ASCII art. Solid art overlaps its cells a little, so block characters join without seams. */
+.lh-term__art {
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 1.25;
+  white-space: pre;
+}
+
+.lh-term__art--solid {
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+/* Tones. */
+.lh-term__accent {
+  color: var(--term-accent);
+}
+
+.lh-term__key {
+  color: var(--term-key);
+}
+
+.lh-term__heading {
+  font-weight: 700;
+  color: var(--term-heading);
+}
+
+.lh-term__strong {
+  font-weight: 700;
+  color: var(--term-strong);
+}
+
+.lh-term__muted {
+  color: var(--term-muted);
+}
+
+.lh-term__error {
+  color: var(--term-error);
+}
+
+/* ASCII art in a terracotta-to-mustard gradient. */
+.lh-term__art .lh-term__accent,
+.lh-term__art .lh-term__heading {
+  color: var(--term-accent);
+  background: linear-gradient(100deg, #f4a688 10%, #f3cf7b 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lh-term a {
+  color: var(--term-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.lh-term a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The prompt: user@host, path and symbol. */
+.lh-term__prompt {
+  white-space: pre;
+}
+
+.lh-term__user {
+  font-weight: 700;
+  color: var(--term-key);
+}
+
+.lh-term__path {
+  font-weight: 700;
+  color: var(--term-link);
+}
+
+.lh-term__symbol {
+  color: var(--term-muted);
+}
+
+/* The line being typed. */
+.lh-term__input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1ch;
+}
+
+.lh-term__label {
+  flex: none;
+  cursor: text;
+}
+
+.lh-term__field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.lh-os .lh-term__input {
+  display: block;
+  width: 100%;
+  height: 1lh;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  line-height: inherit;
+  color: var(--term-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  caret-color: var(--term-caret);
+  appearance: none;
+}
+
+.lh-os .lh-term__input.has-drawn-caret {
+  caret-color: transparent;
+}
+
+/* A block caret: hollow while the terminal is not focused, solid (inverting the letter under it)
+   while it is. It blinks only for visitors who allow motion. */
+.lh-term__caret {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1ch;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--term-muted);
+}
+
+.lh-term__caret.is-active {
+  background: var(--term-caret);
+  box-shadow: none;
+  mix-blend-mode: difference;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lh-term__caret.is-active {
+    animation: lh-term-blink 1.1s steps(1, end) 0.6s infinite;
+  }
+
+  @keyframes lh-term-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* Touch screens: larger text, and a 16px field, since a smaller one makes some mobile browsers
+   zoom in when it takes focus. */
+@media (pointer: coarse) {
+  .lh-term {
+    font-size: 14px;
+  }
+
+  .lh-term__input-row {
+    font-size: 16px;
+  }
+}
+
+.lh-term.is-compact {
+  padding: 12px 14px 16px;
+}

@@ -1,0 +1,13 @@
+{
+  "bytes": 83696,
+  "triangles": 12135,
+  "materials": 3,
+  "drawCalls": 18,
+  "lighting": "realtime",
+  "contract": 1,
+  "camera": {
+    "position": [3.5, 1.97, 3.9],
+    "target": [1.3, 0.95, 0.65],
+    "fov": 35
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "radius": 3.8,
+  "image": {
+    "from": -1.1939,
+    "to": 0.2965,
+    "bottom": -0.8352,
+    "top": 2.5008
+  },
+  "surface": {
+    "from": -1.1939,
+    "to": 0.2965,
+    "bottom": -1.6885,
+    "top": 3.8172
+  },
+  "files": {
+    "high": {
+      "width": 2048,
+      "height": 1206,
+      "bytes": 156578
+    },
+    "low": {
+      "width": 1024,
+      "height": 603,
+      "bytes": 39492
+    }
+  }
+}

@@ -1,0 +1,104 @@
+/*
+ * Glass surfaces and app tiles.
+ *
+ * `.lh-glass` is a translucent, blurred and saturated surface with a rim light: a 1px gradient
+ * edge, bright on top, drawn by a masked pseudo-element so it follows any border radius. Use it
+ * only on the menu bar, the dock, menus and small panels; title bars set their own background.
+ */
+
+.lh-glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--os-glass);
+  -webkit-backdrop-filter: var(--os-backdrop);
+  backdrop-filter: var(--os-backdrop);
+  box-shadow: var(--os-shadow-float);
+}
+
+.lh-glass--strong {
+  background: var(--os-glass-strong);
+  box-shadow: var(--os-shadow-menu);
+}
+
+.lh-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--os-rim-top) 0%,
+    var(--os-rim-side) 38%,
+    var(--os-rim-side) 70%,
+    var(--os-rim-top) 140%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* A hairline outside the rim, so glass reads against light wallpaper too. */
+.lh-glass::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid var(--os-edge);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/*
+ * App tiles: a squircle (superellipse) filled with the app's gradient, a soft gloss on top and a
+ * Lucide glyph. The squircle is a mask, so it scales with `--tile-size`.
+ */
+.lh-tile {
+  --tile-size: 48px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  filter: drop-shadow(0 2px 3px rgb(30 15 5 / 0.24)) drop-shadow(0 6px 10px rgb(30 15 5 / 0.12));
+}
+
+.lh-tile__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.38) 0%, rgb(255 255 255 / 0) 60%),
+    linear-gradient(155deg, var(--tile-a) 8%, var(--tile-b) 92%);
+  -webkit-mask: var(--os-squircle) center / 100% 100% no-repeat;
+  mask: var(--os-squircle) center / 100% 100% no-repeat;
+}
+
+/* A thin bright inner edge along the top of the tile. */
+.lh-tile__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0, rgb(255 255 255 / 0) 3%);
+}
+
+.lh-tile__glyph {
+  position: relative;
+  z-index: 1;
+  width: 54%;
+  height: 54%;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+}
+
+.lh-os[data-quality="low"] .lh-tile,
+.lh-os[data-quality="low"] .lh-tile__glyph {
+  filter: none;
+}

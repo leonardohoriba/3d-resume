@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Leonardo Horiba · Software Engineer</title>
+    <meta
+      name="description"
+      content="Leonardo Horiba is a software engineer building Java backend systems and LLM agents for fintech. Explore his 3D room and open the computer to see his work."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#5b4336" />
+    <!-- Same links as ICON_LINKS in scripts/lib/head.ts (/resume/ gets them from there). No
+         touch icon link on purpose: browsers that want one fall back to these. -->
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <!-- A still of the room, shown only when the 3D room cannot run. Lazy and hidden until then,
+         so a normal visit never downloads it. -->
+    <picture class="poster" aria-hidden="true">
+      <source media="(orientation: portrait)" srcset="/poster-portrait.webp" type="image/webp" />
+      <img src="/poster.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+    </picture>
+
+    <main class="hud">
+      <div class="hud__corner">
+        <button type="button" class="open-computer" id="open-computer">Open computer</button>
+      </div>
+      <header class="hero">
+        <h1 class="hero__name">hi, i'm leo</h1>
+        <p class="hero__headline">software engineer - portfolio</p>
+      </header>
+
+      <div class="loader" id="loader" hidden>
+        <div
+          class="loader__track"
+          role="progressbar"
+          aria-label="Loading the room"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="loader__fill"></div>
+        </div>
+        <p class="loader__stage" aria-hidden="true"></p>
+      </div>
+      <p class="room-status" id="room-status" role="status"></p>
+    </main>
+
+    <div id="os-root"></div>
+  </body>
+</html>

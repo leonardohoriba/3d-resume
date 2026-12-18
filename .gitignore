@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Test artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Personal files that must never be committed
+Leonardo_Horiba_CV.pdf
+
+# Raw third-party downloads, before they are vetted and copied into assets-src/vendor/
+assets-src/vendor/_inbox/
+assets-src/room/backdrop/_inbox/
+
+# Decoded room GLB for Blender (pnpm room:export-for-blender)
+assets-src/room/export/
+
+# OS and editor noise
+.DS_Store
+*.log

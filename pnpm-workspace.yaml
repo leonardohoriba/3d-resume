@@ -1,0 +1,8 @@
+# pnpm settings for this single-package repository.
+
+# pnpm blocks dependency install scripts unless they are listed here.
+# Allow a package only when it fails without its script, and say why.
+allowBuilds:
+  # tsx's esbuild resolves its platform binary (@esbuild/linux-x64) without the
+  # postinstall, which only verifies and relinks that binary. Denied explicitly.
+  esbuild: false

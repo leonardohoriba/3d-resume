@@ -1,0 +1,230 @@
+/* Contact: a prominent e-mail card with send and copy actions, then the web profiles as rows. */
+
+.contact {
+  --contact-ok: #286834;
+  /* A maximized window keeps the page together instead of stretching it edge to edge. */
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.lh-os[data-theme="dark"] .contact {
+  --contact-ok: #8fd19a;
+}
+
+.contact-header {
+  margin-bottom: 20px;
+}
+
+.contact-email {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 22px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgb(163 194 242 / 0.2) 0%, rgb(163 194 242 / 0) 65%),
+    var(--os-surface-2);
+  border: 1px solid var(--os-line);
+  border-radius: 18px;
+}
+
+.contact-email__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0) 60%),
+    linear-gradient(155deg, #a3c2f2 8%, #4a6fbd 92%);
+  border-radius: 13px;
+  box-shadow: 0 4px 10px -4px rgb(40 70 140 / 0.55);
+}
+
+.contact-email__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.app .contact-email h4 {
+  margin-bottom: 0;
+}
+
+.app .contact-email__address {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.app .contact-email__address a {
+  color: var(--os-ink);
+  text-decoration-color: var(--os-line);
+}
+
+.app .contact-email__address a:hover {
+  text-decoration-color: currentColor;
+}
+
+.contact-email__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.app .contact-copy[data-state="copied"] {
+  color: var(--contact-ok);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--contact-ok) 45%, transparent);
+}
+
+/* Sits after the buttons, and wraps under them when the row runs out of room. */
+.app .contact-status {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--os-ink-muted);
+}
+
+.app .contact-status[data-state="copied"] {
+  color: var(--contact-ok);
+}
+
+.contact-status svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.contact-elsewhere {
+  margin-top: 22px;
+}
+
+.app .contact-links {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--os-surface-2);
+  border-radius: 16px;
+}
+
+.app .contact-links li {
+  position: relative;
+  margin: 0;
+}
+
+.app .contact-links li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 58px;
+  border-top: 1px solid var(--os-line);
+}
+
+.app a.contact-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  color: var(--os-ink);
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.app a.contact-link:hover {
+  background: var(--os-hover);
+}
+
+.app a.contact-link:focus-visible {
+  outline-offset: 0;
+}
+
+.contact-link__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--os-accent-ink);
+  background: color-mix(in srgb, var(--os-accent) 12%, var(--os-surface));
+  border-radius: 10px;
+}
+
+.contact-link__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-link__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-link__name {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.contact-link__url {
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--os-ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-link__arrow {
+  width: 17px;
+  height: 17px;
+  color: var(--os-ink-muted);
+}
+
+@container lh-window (max-width: 460px) {
+  .contact-email {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .contact-email__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .contact-email__icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .app .contact-email__address {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app a.contact-link {
+    transition: background-color 120ms ease;
+  }
+
+  .contact-link__arrow {
+    transition: translate 160ms var(--os-ease-out);
+  }
+
+  .app a.contact-link:hover .contact-link__arrow {
+    translate: 2px -2px;
+  }
+
+  .contact-status svg {
+    animation: app-view-in 220ms var(--os-ease-out);
+  }
+}

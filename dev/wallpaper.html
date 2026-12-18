@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallpaper sandbox</title>
+    <style>
+      body {
+        margin: 0;
+        background: #222;
+        color: #eee;
+        font: 14px/1.4 Arial, sans-serif;
+      }
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px;
+      }
+      figure {
+        margin: 0;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+      }
+    </style>
+    <script type="module" src="./wallpaper.ts"></script>
+  </head>
+  <body>
+    <!--
+      Dev only, never built. `pnpm dev`, then open /dev/wallpaper.html.
+      ?w=1280&h=800&theme=dark paints one canvas at that size; no query paints a set of sizes.
+    -->
+    <div class="grid" id="grid"></div>
+  </body>
+</html>

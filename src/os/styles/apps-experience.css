@@ -1,0 +1,358 @@
+/* Experience: tabs, then companies beside the selected company's roles; education as cards. */
+
+/* A maximized window keeps the page together instead of stretching it edge to edge. */
+.xp {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.xp-tabs-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.xp-panel[hidden] {
+  display: none;
+}
+
+.xp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* List items reset the base `.app li + li` spacing; each list sets its own gap. */
+.app .xp-list li,
+.app .xp-roles > li,
+.app .edu-list > li {
+  margin: 0;
+}
+
+/* Companies */
+
+.app .xp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 8px;
+  width: 100%;
+  padding: 10px 12px 10px 14px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.xp-item:hover {
+  background: var(--os-hover);
+}
+
+.xp-item:focus-visible {
+  outline-offset: 0;
+}
+
+.xp-item.is-selected {
+  background: color-mix(in srgb, var(--os-accent) 11%, var(--os-surface));
+}
+
+.xp-item.is-selected::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 4px;
+  width: 3px;
+  background: var(--os-accent);
+  border-radius: 3px;
+}
+
+.xp-item__company {
+  grid-column: 1;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--os-ink);
+}
+
+.xp-item__role,
+.xp-item__period {
+  grid-column: 1;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--os-ink-muted);
+}
+
+.xp-item__period {
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-item__chevron {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  align-self: center;
+  width: 18px;
+  height: 18px;
+  color: var(--os-ink-muted);
+}
+
+/* Compact layout: the list is a grouped panel of rows. */
+.xp--compact .xp-list {
+  gap: 0;
+  padding: 4px;
+  background: var(--os-surface-2);
+  border-radius: 16px;
+}
+
+.xp--compact .xp-list li + li .xp-item::after {
+  content: "";
+  position: absolute;
+  top: -0.5px;
+  right: 12px;
+  left: 14px;
+  border-top: 1px solid var(--os-line);
+}
+
+.xp--compact .xp-item {
+  padding: 12px 10px 12px 14px;
+}
+
+/* Company detail */
+
+.xp-detail {
+  min-width: 0;
+}
+
+.xp-detail__head {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--os-line);
+}
+
+.app .xp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--os-ink-muted);
+}
+
+.xp-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.xp-meta svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.app .xp-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-role {
+  position: relative;
+}
+
+/* Two or more roles at one company: a timeline down the left. */
+.xp-roles--timeline .xp-role {
+  padding-left: 24px;
+}
+
+.xp-roles--timeline .xp-role::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  background: var(--os-surface);
+  border: 2px solid var(--os-accent);
+  border-radius: 50%;
+}
+
+.xp-roles--timeline .xp-role:first-child::before {
+  background: var(--os-accent);
+}
+
+.xp-roles--timeline .xp-role:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -20px;
+  left: 5.5px;
+  width: 2px;
+  background: var(--os-line);
+  border-radius: 2px;
+}
+
+.xp-role__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+}
+
+.app .xp-role__title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.app .xp-role__period {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--os-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.app .xp-role__highlights {
+  max-width: 44rem;
+  margin: 0;
+  padding-left: 18px;
+  list-style-type: disc;
+}
+
+.app .xp-role__highlights li + li {
+  margin-top: 8px;
+}
+
+.xp-role__highlights li::marker {
+  color: var(--os-accent-ink);
+}
+
+.app .xp-role__stack {
+  margin-top: 14px;
+}
+
+/* Education */
+
+.app .edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.edu-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: start;
+  padding: 16px 18px;
+  background: var(--os-surface-2);
+  border: 1px solid var(--os-line);
+  border-radius: 14px;
+}
+
+.edu-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--os-accent-ink);
+  background: color-mix(in srgb, var(--os-accent) 13%, var(--os-surface));
+  border-radius: 12px;
+}
+
+.edu-card__icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.app .edu-card__title {
+  margin: 1px 0 2px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.edu-card__short {
+  font-weight: 500;
+  color: var(--os-ink-muted);
+}
+
+.app .edu-card__credential {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.app .edu-card__note {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--os-ink-muted);
+}
+
+.app .edu-card__period {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--os-ink-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.edu-languages {
+  margin-top: 24px;
+}
+
+.edu-lang__level {
+  font-weight: 500;
+  color: var(--os-ink-muted);
+}
+
+/* A wide window: companies on the left, the selected one on the right. */
+@container lh-window (min-width: 600px) {
+  .xp-split {
+    grid-template-columns: 228px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .app .xp-list {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+  }
+}
+
+/* A narrow window: the education period moves under the credential. */
+@container lh-window (max-width: 520px) {
+  .edu-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .app .edu-card__period {
+    grid-column: 2;
+    margin: 4px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xp-item {
+    transition: background-color 120ms ease;
+  }
+}

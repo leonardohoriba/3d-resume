@@ -1,0 +1,187 @@
+/* The floating glass dock at the bottom center. In the compact layout it becomes a bottom bar. */
+
+.lh-dock-wrap {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lh-dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 7px 8px 9px;
+  border-radius: var(--os-radius-dock);
+  pointer-events: auto;
+}
+
+.lh-dock__item {
+  position: relative;
+  z-index: 1;
+}
+
+.lh-dock__item:hover {
+  z-index: 2;
+}
+
+.lh-dock__btn {
+  position: relative;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.lh-dock__btn:focus-visible {
+  outline-offset: 4px;
+}
+
+.lh-dock__tile {
+  --tile-size: var(--os-tile-dock);
+  display: block;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+/* Tooltip above the tile; it is also the button's accessible name. */
+.lh-dock__label {
+  position: absolute;
+  bottom: calc(100% + 30px);
+  left: 50%;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--os-ink);
+  background: var(--os-glass-strong-solid);
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px var(--os-edge),
+    0 6px 16px -6px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.lh-dock__item:hover .lh-dock__label,
+.lh-dock__btn:focus-visible .lh-dock__label {
+  opacity: 1;
+}
+
+/* Open app indicator. */
+.lh-dock__dot {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--os-ink);
+  border-radius: 50%;
+  opacity: 0.55;
+  transform: translateX(-50%);
+}
+
+.lh-dock__btn[data-active] .lh-dock__dot {
+  opacity: 0.9;
+}
+
+/* Compact layout: a full-width bar that scrolls sideways when the apps do not fit. */
+
+.lh-os[data-layout="compact"] .lh-dock-wrap {
+  bottom: 0;
+}
+
+.lh-os[data-layout="compact"] .lh-dock {
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  padding: 8px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 20px 20px 0 0;
+}
+
+.lh-os[data-layout="compact"] .lh-dock::before {
+  display: none;
+}
+
+.lh-os[data-layout="compact"] .lh-dock__item:first-child {
+  margin-left: auto;
+}
+
+.lh-os[data-layout="compact"] .lh-dock__item:last-child {
+  margin-right: auto;
+}
+
+.lh-os[data-layout="compact"] .lh-dock__tile {
+  --tile-size: 46px;
+}
+
+/* No tooltip on a touch bar, but the label stays: it is the button's accessible name. */
+.lh-os[data-layout="compact"] .lh-dock__label {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  box-shadow: none;
+}
+
+/* The on-screen keyboard covers the bottom bar anyway; the window ends above the keyboard. */
+.lh-os[data-keyboard] .lh-dock-wrap {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lh-dock-wrap {
+    transition: transform var(--os-fade) var(--os-ease-out);
+  }
+
+  .lh-os[data-state="closed"] .lh-dock-wrap {
+    transform: translateY(calc(100% + 24px));
+  }
+
+  .lh-dock__label {
+    transition: opacity 120ms ease;
+  }
+
+  /* Magnification: the hovered or focused tile grows, and its neighbors grow a little and step
+     aside just enough not to overlap it. Transforms only, so nothing reflows. */
+  .lh-os[data-layout="full"] .lh-dock__tile {
+    transition: transform 180ms var(--os-ease-out);
+  }
+
+  .lh-os[data-layout="full"] .lh-dock__item:hover .lh-dock__tile,
+  .lh-os[data-layout="full"] .lh-dock__btn:focus-visible .lh-dock__tile {
+    transform: translateY(-8px) scale(1.3);
+  }
+
+  .lh-os[data-layout="full"] .lh-dock__item:hover + .lh-dock__item .lh-dock__tile {
+    transform: translate(6px, -3px) scale(1.12);
+  }
+
+  .lh-os[data-layout="full"] .lh-dock__item:has(+ .lh-dock__item:hover) .lh-dock__tile {
+    transform: translate(-6px, -3px) scale(1.12);
+  }
+
+  .lh-os[data-layout="full"] .lh-dock__item:hover + .lh-dock__item + .lh-dock__item .lh-dock__tile {
+    transform: translateX(4px);
+  }
+
+  .lh-os[data-layout="full"]
+    .lh-dock__item:has(+ .lh-dock__item + .lh-dock__item:hover)
+    .lh-dock__tile {
+    transform: translateX(-4px);
+  }
+}

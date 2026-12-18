@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Desktop sandbox</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #3a2c26;
+        font-family: Arial, sans-serif;
+      }
+      .dev-toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        z-index: 100;
+        max-width: calc(100vw - 32px);
+        padding: 10px 16px;
+        color: #fff;
+        background: rgb(20 14 12 / 0.9);
+        border-radius: 10px;
+        transform: translateX(-50%);
+      }
+      .dev-reopen {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        padding: 12px 20px;
+        font: inherit;
+        font-size: 16px;
+        color: #fff;
+        background: #ad4429;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+      }
+    </style>
+    <script type="module" src="./desktop.ts"></script>
+  </head>
+  <body>
+    <!--
+      Dev only, never built (the production build has index.html as its only input).
+      `pnpm dev`, then open /dev/desktop.html. Query options:
+        ?theme=light|dark|auto   theme preference
+        ?app=<appId>             open that app on show
+        ?fresh                   forget the first visit (About opens on its own)
+        ?quality=low             solid surfaces instead of glass
+        ?hidden                  mount without showing (call window.__os.show())
+    -->
+    <div id="os-root"></div>
+  </body>
+</html>

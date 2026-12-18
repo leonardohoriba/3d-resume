@@ -1,0 +1,80 @@
+/*
+ * Metric-matched fallbacks for the web fonts (fonts.css), so the swap from the fallback to the web
+ * font moves nothing on the page (no layout shift). Each fallback is a local Arial (or a
+ * metric-compatible clone: Liberation Sans on Linux, Arimo), scaled with `size-adjust` to the web
+ * font's average glyph width at the weights the site uses, with the web font's ascent, descent and
+ * line gap. Local faces download nothing, and a browser without any of them skips the family.
+ *
+ * The overrides are divided by size-adjust, which scales them again. The numbers come from the
+ * fonts' own tables (Nunito: 1011 and 353 per 1000 units; Inter: 1984 and 494 per 2048; no line
+ * gap in either) and from width ratios measured in Chromium against Liberation Sans, whose advance
+ * widths are Arial's. Bold text uses Arial Bold, scaled for the heavier weights.
+ *
+ * Font stacks list them after the web font and its local copy:
+ * "Nunito Variable", "Nunito", "Nunito Fallback", Arial, sans-serif.
+ * scripts/build-static-pages.ts inlines the Inter rules into /resume/.
+ */
+
+/* Nunito: the hero and the HUD (weights 500 to 700), and the desktop's sticky note. */
+
+@font-face {
+  font-family: "Nunito Fallback";
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"),
+    local("Arimo"), local("Arimo-Regular");
+  font-weight: 1 649;
+  size-adjust: 102.86%;
+  ascent-override: 98.29%;
+  descent-override: 34.32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold");
+  font-weight: 650 849;
+  size-adjust: 99.42%;
+  ascent-override: 101.69%;
+  descent-override: 35.51%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold");
+  font-weight: 850 1000;
+  size-adjust: 102.3%;
+  ascent-override: 98.83%;
+  descent-override: 34.51%;
+  line-gap-override: 0%;
+}
+
+/* Inter: the desktop and /resume/ (body text at 400 to 500, headings and labels at 550 to 800). */
+
+@font-face {
+  font-family: "Inter Fallback";
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"),
+    local("Arimo"), local("Arimo-Regular");
+  font-weight: 1 549;
+  size-adjust: 106.8%;
+  ascent-override: 90.71%;
+  descent-override: 22.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold");
+  font-weight: 550 1000;
+  size-adjust: 101.6%;
+  ascent-override: 95.35%;
+  descent-override: 23.74%;
+  line-gap-override: 0%;
+}

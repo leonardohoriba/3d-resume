@@ -1,0 +1,219 @@
+/*
+ * Desktop design tokens. Everything is scoped to `.lh-os`, the overlay root, so nothing leaks into
+ * the room's HUD (src/styles/base.css) and nothing from it leaks in.
+ *
+ * Themes: `data-theme="light|dark"` on the root follows `settings.resolvedTheme`.
+ * Glass: translucent, blurred and saturated surfaces for the menu bar, dock, title bars and menus.
+ * Window content is opaque, for legibility. Glass falls back to solid surfaces when the
+ * browser lacks backdrop-filter, when the visitor asks for reduced transparency, and on the low
+ * quality tier (`data-quality="low"`).
+ *
+ * Font stacks avoid system-ui, -apple-system and ui-rounded on purpose: on some platforms they
+ * resolve to vendor fonts this project must not use. "Inter Variable" is declared in
+ * src/styles/fonts.css; the browser downloads it only once desktop text uses it.
+ *
+ * Text pairs keep a contrast of 4.5:1 or more.
+ */
+
+.lh-os {
+  --os-font: "Inter Variable", "Inter", "Inter Fallback", Arial, sans-serif;
+  --os-font-note: "Nunito Variable", "Nunito", "Nunito Fallback", Arial, sans-serif;
+
+  /* Geometry. Keep in sync with src/os/wm/geometry.ts. */
+  --os-menubar-h: 32px;
+  --os-titlebar-h: 44px;
+  --os-radius-window: 20px;
+  --os-radius-dock: 28px;
+  --os-radius-menu: 12px;
+  --os-radius-item: 7px;
+  --os-tile-dock: 54px;
+  --os-tile-icon: 52px;
+  /* A superellipse (n = 5) in a 100x100 box: the app tile shape, used as a mask. */
+  --os-squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100 50L99.9 69.7L99.6 76L99.1 80.5L98.4 84L97.5 87L96.4 89.5L95.1 91.7L93.5 93.5L91.7 95.1L89.5 96.4L87 97.5L84 98.4L80.5 99.1L76 99.6L69.7 99.9L50 100L30.3 99.9L24 99.6L19.5 99.1L16 98.4L13 97.5L10.5 96.4L8.3 95.1L6.5 93.5L4.9 91.7L3.6 89.5L2.5 87L1.6 84L0.9 80.5L0.4 76L0.1 69.7L0 50L0.1 30.3L0.4 24L0.9 19.5L1.6 16L2.5 13L3.6 10.5L4.9 8.3L6.5 6.5L8.3 4.9L10.5 3.6L13 2.5L16 1.6L19.5 0.9L24 0.4L30.3 0.1L50 0L69.7 0.1L76 0.4L80.5 0.9L84 1.6L87 2.5L89.5 3.6L91.7 4.9L93.5 6.5L95.1 8.3L96.4 10.5L97.5 13L98.4 16L99.1 19.5L99.6 24L99.9 30.3Z'/%3E%3C/svg%3E");
+
+  /* Motion. Matches OS_TRANSITION_MS in src/os/index.tsx. */
+  --os-fade: 250ms;
+  --os-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --os-ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  /* Light theme */
+  --os-ink: #2a2230;
+  --os-ink-muted: #5b5061;
+  --os-ink-faint: rgb(42 34 48 / 0.42);
+  --os-surface: #fcf9f4;
+  --os-surface-2: #f4eee6;
+  --os-line: rgb(42 34 48 / 0.1);
+  --os-hover: rgb(42 34 48 / 0.08);
+  --os-accent: #ad4429;
+  --os-accent-hover: #c04f31;
+  --os-accent-ink: #9c3a22;
+  --os-on-accent: #ffffff;
+  --os-focus: #3563c4;
+  --os-desktop-bg: #e8c9b5;
+
+  --os-backdrop: blur(26px) saturate(185%);
+  --os-glass: rgb(255 250 245 / 0.5);
+  --os-glass-strong: rgb(255 251 247 / 0.76);
+  --os-glass-bar: rgb(255 248 241 / 0.42);
+  --os-glass-title: rgb(250 244 237 / 0.58);
+  --os-glass-title-idle: rgb(244 238 231 / 0.74);
+  --os-glass-solid: #f3ebe1;
+  --os-glass-strong-solid: #fbf6f0;
+  --os-glass-bar-solid: #efe4d8;
+  --os-glass-title-solid: #f5eee6;
+  --os-glass-title-idle-solid: #ede6dd;
+  /* Rim light: a bright edge on top, fading around the sides. */
+  --os-rim-top: rgb(255 255 255 / 0.85);
+  --os-rim-side: rgb(255 255 255 / 0.22);
+  --os-edge: rgb(70 45 30 / 0.16);
+
+  --os-shadow-window:
+    0 0 0 1px rgb(60 35 20 / 0.1), 0 28px 70px -18px rgb(60 32 16 / 0.5),
+    0 10px 24px -10px rgb(60 32 16 / 0.28);
+  --os-shadow-window-idle: 0 0 0 1px rgb(60 35 20 / 0.08), 0 18px 44px -18px rgb(60 32 16 / 0.36);
+  --os-shadow-float: 0 18px 44px -12px rgb(60 32 16 / 0.42), 0 4px 12px -4px rgb(60 32 16 / 0.2);
+  --os-shadow-menu: 0 18px 40px -10px rgb(50 28 14 / 0.38), 0 2px 8px rgb(50 28 14 / 0.12);
+
+  --os-ctl-close: #e5604f;
+  --os-ctl-min: #e8b440;
+  --os-ctl-max: #6bb35d;
+  --os-ctl-idle: rgb(42 34 48 / 0.18);
+  --os-ctl-glyph: rgb(40 20 10 / 0.62);
+
+  --os-note: #fbe4a0;
+  --os-note-edge: #f3d27a;
+  --os-note-ink: #46381c;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  font-family: var(--os-font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--os-ink);
+  color-scheme: light;
+  background: var(--os-desktop-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  /* Pinch zoom stays available; only the double-tap zoom (and its click delay) goes. */
+  touch-action: manipulation;
+}
+
+/* The phone layout: a taller menu bar for 44px touch targets. */
+.lh-os[data-layout="compact"] {
+  --os-menubar-h: 48px;
+}
+
+.lh-os[data-theme="dark"] {
+  --os-ink: #f3ede6;
+  --os-ink-muted: #c4bac8;
+  --os-ink-faint: rgb(243 237 230 / 0.42);
+  --os-surface: #221e28;
+  --os-surface-2: #2b2633;
+  --os-line: rgb(255 255 255 / 0.1);
+  --os-hover: rgb(255 255 255 / 0.09);
+  --os-accent: #ad4429;
+  --os-accent-hover: #c04f31;
+  --os-accent-ink: #f2a184;
+  --os-on-accent: #ffffff;
+  --os-focus: #8db4ff;
+  --os-desktop-bg: #2c2645;
+
+  --os-glass: rgb(36 31 46 / 0.5);
+  --os-glass-strong: rgb(40 35 50 / 0.78);
+  --os-glass-bar: rgb(26 23 36 / 0.45);
+  --os-glass-title: rgb(48 42 60 / 0.62);
+  --os-glass-title-idle: rgb(38 33 46 / 0.8);
+  --os-glass-solid: #2c2735;
+  --os-glass-strong-solid: #2f2a38;
+  --os-glass-bar-solid: #221e2c;
+  --os-glass-title-solid: #322c3c;
+  --os-glass-title-idle-solid: #2a2532;
+  --os-rim-top: rgb(255 255 255 / 0.24);
+  --os-rim-side: rgb(255 255 255 / 0.07);
+  --os-edge: rgb(0 0 0 / 0.42);
+
+  --os-shadow-window:
+    0 0 0 1px rgb(0 0 0 / 0.5), 0 28px 70px -16px rgb(0 0 0 / 0.65),
+    0 10px 24px -10px rgb(0 0 0 / 0.45);
+  --os-shadow-window-idle: 0 0 0 1px rgb(0 0 0 / 0.45), 0 18px 44px -18px rgb(0 0 0 / 0.5);
+  --os-shadow-float: 0 18px 44px -12px rgb(0 0 0 / 0.6), 0 4px 12px -4px rgb(0 0 0 / 0.35);
+  --os-shadow-menu: 0 18px 40px -10px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
+
+  --os-ctl-idle: rgb(255 255 255 / 0.2);
+
+  --os-note: #f0d88f;
+  --os-note-edge: #ddbf68;
+  --os-note-ink: #3d3018;
+
+  color-scheme: dark;
+}
+
+/* Solid surfaces instead of glass: no backdrop-filter support. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lh-os[data-theme] {
+    --os-backdrop: none;
+    --os-glass: var(--os-glass-solid);
+    --os-glass-strong: var(--os-glass-strong-solid);
+    --os-glass-bar: var(--os-glass-bar-solid);
+    --os-glass-title: var(--os-glass-title-solid);
+    --os-glass-title-idle: var(--os-glass-title-idle-solid);
+  }
+}
+
+/* The visitor asked for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .lh-os[data-theme] {
+    --os-backdrop: none;
+    --os-glass: var(--os-glass-solid);
+    --os-glass-strong: var(--os-glass-strong-solid);
+    --os-glass-bar: var(--os-glass-bar-solid);
+    --os-glass-title: var(--os-glass-title-solid);
+    --os-glass-title-idle: var(--os-glass-title-idle-solid);
+  }
+}
+
+/* Low quality tier: blur is the most expensive thing the desktop draws. */
+.lh-os[data-theme][data-quality="low"] {
+  --os-backdrop: none;
+  --os-glass: var(--os-glass-solid);
+  --os-glass-strong: var(--os-glass-strong-solid);
+  --os-glass-bar: var(--os-glass-bar-solid);
+  --os-glass-title: var(--os-glass-title-solid);
+  --os-glass-title-idle: var(--os-glass-title-idle-solid);
+}
+
+.lh-os[hidden] {
+  display: none;
+}
+
+.lh-os *,
+.lh-os *::before,
+.lh-os *::after {
+  box-sizing: border-box;
+}
+
+.lh-os button {
+  font: inherit;
+  color: inherit;
+}
+
+.lh-os :focus-visible {
+  outline: 2px solid var(--os-focus);
+  outline-offset: 2px;
+}
+
+.lh-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

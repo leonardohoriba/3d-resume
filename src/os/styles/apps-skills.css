@@ -1,0 +1,99 @@
+/*
+ * Skills: one card per group, laid out in balanced columns. Each group takes a hue from the app
+ * tiles (terracotta, honey wood, sage, plum, cornflower) for its icon and a light tint on its
+ * tags; tag text stays in the ink colors, so contrast does not depend on the hue.
+ */
+
+/* A maximized window keeps the page together instead of stretching it edge to edge. */
+.skills {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.skills-header {
+  margin-bottom: 22px;
+}
+
+.skills-groups {
+  column-width: 270px;
+  column-gap: 14px;
+}
+
+.skills-group {
+  --hue-a: #f0a27c;
+  --hue-b: #c2533a;
+  break-inside: avoid;
+  margin-bottom: 14px;
+  padding: 16px 16px 18px;
+  background: var(--os-surface-2);
+  border: 1px solid var(--os-line);
+  border-radius: 16px;
+}
+
+.skills-group:nth-child(5n + 2) {
+  --hue-a: #ebbd80;
+  --hue-b: #b06d38;
+}
+
+.skills-group:nth-child(5n + 3) {
+  --hue-a: #a9d39c;
+  --hue-b: #4c8a50;
+}
+
+.skills-group:nth-child(5n + 4) {
+  --hue-a: #c4abe2;
+  --hue-b: #74539f;
+}
+
+.skills-group:nth-child(5n + 5) {
+  --hue-a: #a3c2f2;
+  --hue-b: #4a6fbd;
+}
+
+.skills-group__head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.skills-group__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #ffffff;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0) 60%),
+    linear-gradient(155deg, var(--hue-a) 8%, var(--hue-b) 92%);
+  border-radius: 10px;
+  box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--hue-b) 70%, transparent);
+}
+
+.skills-group__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.app .skills-group__title {
+  margin: 0;
+  font-size: 15px;
+}
+
+.skills-cloud {
+  gap: 7px;
+}
+
+.app .skills-tag {
+  padding: 3px 11px;
+  font-size: 13px;
+  font-weight: 550;
+  background: color-mix(in srgb, var(--hue-b) 11%, var(--os-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue-b) 18%, transparent);
+}
+
+.lh-os[data-theme="dark"] .app .skills-tag {
+  background: color-mix(in srgb, var(--hue-a) 14%, var(--os-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue-a) 22%, transparent);
+}

@@ -1,0 +1,34 @@
+/*
+ * The HUD and the room around the desktop. `<html data-app-phase>` mirrors the app's state
+ * machine (src/app/state.ts; src/hud/shell.ts sets it):
+ *
+ * - entering: the hero, the loader and the scrim fade out while the camera flies into the screen;
+ * - os: they stay hidden (out of the tab order too), and the canvas hides behind the desktop;
+ * - exiting: everything shows again while the desktop fades out and the camera flies back.
+ */
+
+[data-app-phase="entering"] .hud,
+[data-app-phase="os"] .hud {
+  visibility: hidden;
+  opacity: 0;
+}
+
+[data-app-phase="os"] .scene {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hud {
+    transition:
+      opacity 300ms ease,
+      visibility 0s linear 0s;
+  }
+
+  /* Hidden only once faded out. */
+  [data-app-phase="entering"] .hud,
+  [data-app-phase="os"] .hud {
+    transition:
+      opacity 300ms ease,
+      visibility 0s linear 300ms;
+  }
+}
